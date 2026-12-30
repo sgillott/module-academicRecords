@@ -118,7 +118,8 @@ if (!empty($nextYear)) {
         ->addParam('gibbonSchoolYearID', $gibbonSchoolYearID)
         ->addParam('gibbonSchoolYearIDNext', $nextYear['gibbonSchoolYearID'])
         ->setIcon('copy')
-        ->onClick('return confirm("' . __('Are you sure you want to do this? Every course credit and transcript switch of this school year will be copied to {year}, replacing any already set there.', ['year' => $nextYear['name']]) . '");')
+        // Gibbon posts this link through htmx, which ignores a plain "return confirm()"
+        ->onClick('if (!confirm(' . json_encode(__('Are you sure you want to do this? Every course credit and transcript switch of this school year will be copied to {year}, replacing any already set there.', ['year' => $nextYear['name']])) . ')) { event.stopImmediatePropagation(); return false; }')
         ->displayLabel();
 
     echo '<div class="flex justify-end mb-2">' . $copy->getOutput() . '</div>';

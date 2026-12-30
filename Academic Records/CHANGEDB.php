@@ -167,3 +167,8 @@ $count++;
 $sql[$count][0] = "0.7.00";
 $sql[$count][1] = "INSERT INTO `gibbonAction` (`gibbonModuleID`, `name`, `precedence`, `category`, `description`, `URLList`, `entryURL`, `entrySidebar`, `menuShow`, `defaultPermissionAdmin`, `defaultPermissionTeacher`, `defaultPermissionStudent`, `defaultPermissionParent`, `defaultPermissionSupport`, `categoryPermissionStaff`, `categoryPermissionStudent`, `categoryPermissionParent`, `categoryPermissionOther`) SELECT (SELECT gibbonModuleID FROM gibbonModule WHERE name='Academic Records'), 'Import Historic Grades', 1, 'Manage', 'Imports grades from a spreadsheet for the years before Gibbon was in use.', 'academicRecords_historicImport.php', 'academicRecords_historicImport.php', 'Y', 'Y', 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', 'N', 'N' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM (SELECT * FROM gibbonAction) AS held WHERE held.name='Import Historic Grades' AND held.gibbonModuleID=(SELECT gibbonModuleID FROM gibbonModule WHERE name='Academic Records'));end
 INSERT INTO `gibbonPermission` (`gibbonRoleID`, `gibbonActionID`) SELECT '001', `gibbonAction`.`gibbonActionID` FROM `gibbonAction` WHERE `gibbonAction`.`gibbonModuleID`=(SELECT gibbonModuleID FROM gibbonModule WHERE name='Academic Records') AND `gibbonAction`.`name`='Import Historic Grades' AND NOT EXISTS (SELECT 1 FROM (SELECT * FROM `gibbonPermission`) AS `held` WHERE `held`.`gibbonActionID`=`gibbonAction`.`gibbonActionID` AND `held`.`gibbonRoleID`='001');end";
+
+// v0.7.01
+$count++;
+$sql[$count][0] = "0.7.01";
+$sql[$count][1] = "-- Code only, nothing to update";

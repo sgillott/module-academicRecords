@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+v0.7.01
+-------
+Cancel in the "Copy All To Next Year" question now stops the copy. On Gibbon
+v30.0.05 and the latest v31 the copy ran whichever button was pressed.
+
 v0.7.00
 -------
 New page: Import Historic Grades. It takes a spreadsheet of grades from the
